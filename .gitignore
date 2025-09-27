@@ -1,0 +1,11 @@
+# IntelliJ / Gradle / Java
+.idea/
+*.iml
+out/
+build/
+target/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

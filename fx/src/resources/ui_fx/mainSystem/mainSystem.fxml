@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.AnchorPane?>
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui_fx.mainSystem.MainSystemController"
+            prefWidth="1400.0" prefHeight="800.0"
+            fx:id="root" styleClass="transparent-bg">
+
+    <top>
+        <fx:include fx:id="topBar" source="/resources/ui_fx/component/topBar/topBar.fxml"/>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5" prefWidth="1400.0" prefHeight="800.0"
+                   styleClass="transparent-bg">
+            <items>
+
+                <!-- שמאל: הוראות בתוך כרטיס זכוכית -->
+                <VBox alignment="TOP_LEFT" spacing="8.0"
+                      minWidth="0.0" maxWidth="Infinity"
+                      SplitPane.resizableWithParent="true"
+                      styleClass="glass"
+                      style="-fx-padding: 10;">
+                    <fx:include fx:id="instructions"
+                                source="/resources/ui_fx/component/instructions/InstructionsView.fxml"
+                                VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- ימין: דיבאגר + היסטוריה, שני כרטיסים אחד מעל השני -->
+                <VBox alignment="TOP_LEFT" spacing="10.0"
+                      minWidth="0.0" maxWidth="Infinity"
+                      SplitPane.resizableWithParent="true"
+                      styleClass="transparent-bg"
+                      style="-fx-padding: 6 6 6 6;">
+
+                    <AnchorPane VBox.vgrow="ALWAYS" minWidth="0.0" maxWidth="Infinity"
+                                styleClass="glass"
+                                style="-fx-padding: 10;">
+                        <fx:include fx:id="debugger"
+                                    source="/resources/ui_fx/component/execution/DebuggerExecution.fxml"
+                                    AnchorPane.topAnchor="0.0"
+                                    AnchorPane.rightAnchor="0.0"
+                                    AnchorPane.bottomAnchor="0.0"
+                                    AnchorPane.leftAnchor="0.0"/>
+                    </AnchorPane>
+
+                    <AnchorPane VBox.vgrow="ALWAYS" minWidth="0.0" maxWidth="Infinity"
+                                styleClass="glass"
+                                style="-fx-padding: 10;">
+                        <fx:include fx:id="history"
+                                    source="/resources/ui_fx/component/history/History.fxml"
+                                    AnchorPane.topAnchor="0.0"
+                                    AnchorPane.rightAnchor="0.0"
+                                    AnchorPane.bottomAnchor="0.0"
+                                    AnchorPane.leftAnchor="0.0"/>
+                    </AnchorPane>
+                </VBox>
+
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

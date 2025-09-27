@@ -1,0 +1,12 @@
+.command-button {
+    -fx-background-color: white;
+    -fx-text-fill: #030c1b;
+}
+
+.command-button:hover {
+    -fx-background-color: rgba(204, 209, 227, 0.68);
+}
+
+.command-button:hover {
+    -fx-background-color: rgba(204, 209, 227, 0.68);
+}

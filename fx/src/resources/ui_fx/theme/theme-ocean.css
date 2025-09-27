@@ -1,0 +1,542 @@
+/* === Ocean Full (Simple & Clear) ======================================= */
+
+/* רקע כללי */
+.root {
+    -fx-background-image: url("/resources/ui_fx/theme/bg/ocean.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+    -fx-font-family: "Segoe UI";
+}
+
+/* קונטיינרים שקופים – כדי לראות את התמונה */
+.border-pane, .anchor-pane, .stack-pane, .grid-pane,
+.vbox, .hbox, .flow-pane, .tile-pane,
+.split-pane, .split-pane *.split-pane-divider,
+.scroll-pane, .scroll-pane .viewport,
+.tab-pane, .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* קלטים/קומבו — לבן ברור (בלי לשנות מידות) */
+.text-field, .combo-box, .choice-box, .date-picker, .text-area {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-border-color: rgba(0,0,0,0.12);
+}
+.text-input, .combo-box-base > .text { -fx-fill: #0f172a; }
+
+/* --- TABLES ------------------------------------------------------------- */
+.table-view {
+    -fx-background-color: rgba(255,255,255,0.98);  /* כרטיס לבן ברור */
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 6;
+    -fx-table-cell-border-color: rgba(0,0,0,0.08);
+}
+.table-view .virtual-flow .clipped-container .sheet { -fx-background-color: white; }
+
+/* כותרות טבלה – קומפקטיות כדי שלא ייחתכו */
+.table-view .column-header-background { -fx-background-color: #f3f6fb; }
+.table-view .column-header { -fx-size: 24px; }         /* גובה כותרת */
+.table-view .column-header .label {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;                                /* קטן = נכנס */
+    -fx-padding: 0 2 0 2;                               /* ריווח מינימלי */
+    -fx-alignment: CENTER;
+    -fx-text-overrun: clip;                             /* לא "..." */
+}
+/* העמודות הכי צרות (B\S, number) */
+#instructions_table_bs .label, #instructions_chain_table_bs .label { -fx-font-size: 10px; -fx-padding: 0 1 0 1; }
+#instructions_table_number .label, #instructions_chain_table_number .label { -fx-font-size: 10.5px; -fx-padding: 0 1 0 1; }
+
+/* תאים */
+.table-view .cell { -fx-text-fill: #0b132b; -fx-background-color: transparent; }
+.table-row-cell:selected .table-cell { -fx-background-color: #cfe7ff; }
+
+/* טקסט placeholder */
+.table-view .placeholder .label { -fx-text-fill: rgba(15,23,42,0.7); -fx-font-style: italic; }
+
+/* --- SUMMARY (Basic / Synthetic) --------------------------------------- */
+/* כל הפס */
+.summary_value {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 6 10;
+}
+.summary_title, .summary_subtitle {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: bold;
+}
+/* המספרים עצמם – שיראו בולט */
+#lblBasicCount, #lblSynthTotal, #lblBaseTotal {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 800;
+    -fx-background-color: #eff6ff;     /* תגית עדינה מאחורה */
+    -fx-background-radius: 999;
+    -fx-padding: 1 8;
+    -fx-border-color: rgba(0,0,0,0.10);
+    -fx-border-radius: 999;
+}
+
+/* --- CYCLES badge ------------------------------------------------------- */
+#cycles_value {
+    -fx-background-color: #edf2f7;
+    -fx-text-fill: #0b132b;
+    -fx-background-radius: 999;
+    -fx-padding: 1 12;
+    -fx-min-width: 38;                 /* שלא ייחתך */
+    -fx-alignment: CENTER;
+}
+
+/* --- TOP BAR ------------------------------------------------------------ */
+#topbar .label { -fx-text-fill: white; }
+#topbar .button {
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-background-color: linear-gradient(#3c7bcf, #2b6cb0);
+}
+#topbar .button:hover   { -fx-background-color: linear-gradient(#4a86d6, #3c7bcf); }
+#topbar .button:pressed { -fx-background-color: linear-gradient(#255a96, #1e4b80); }
+#topbar .combo-box, #topbar .text-field {
+    -fx-background-color: rgba(255,255,255,0.96);
+    -fx-border-color: rgba(255,255,255,0.70);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* ===== Summary row: clear, readable, not blending with background ===== */
+
+/* כל פס הסיכום – כרטיס לבן אטום ועדין */
+.summary_value {
+    -fx-background-color: rgba(255,255,255,0.98);  /* ↑ אטימות כדי לראות טקסט היטב */
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 8 14;                              /* קצת ריווח פנימי */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0.25, 0, 2);
+}
+
+/* הכיתובים “Summary:”, “Basic:”, “Synthetic:” – כהים וברורים */
+.summary_title,
+.summary_subtitle {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 700;
+    -fx-opacity: 1.0;                               /* לוודא שלא ירד בשוגג */
+    -fx-padding: 0 6 0 0;                           /* ריווח קל מימין, שלא “יידבקו” למספרים */
+}
+
+/* המספרים – תגיות קטנות ומרכזות אנכית, שלא ייחתכו */
+#lblBasicCount,
+#lblSynthTotal,
+#lblBaseTotal {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 800;
+    -fx-background-color: #eef4ff;                  /* תגית עדינה */
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(0,0,0,0.10);
+    -fx-border-radius: 999;
+    -fx-padding: 2 10;
+    -fx-min-width: 30;
+    -fx-alignment: CENTER;                           /* יישור אנכי/אופקי */
+}
+
+/* קו הכותרת של היסטוריה – דק ובהיר, בלי קופסה */
+.history_title {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 6, 0.45, 0, 1);
+    -fx-border-color: rgba(255,255,255,0.85);
+    -fx-border-width: 0 0 2px 0;
+    -fx-border-insets: 4 0 0 0;
+}
+
+/* ===== Force the SUMMARY bar to be a solid white card ===== */
+
+/* ה-HBox עצמו (לא הלייבלים של המספרים) */
+.hbox.summary_value {
+    -fx-background-color: rgba(255,255,255,0.98);  /* כרטיס לבן ברור */
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 8 14;                              /* ריווח פנימי */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0.25, 0, 2);
+}
+
+/* טקסטים בתוך פס הסיכום */
+.hbox.summary_value > .label {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 700;
+    -fx-opacity: 1.0;                               /* שלא יירד בשוגג */
+    -fx-padding: 0 6 0 0;
+}
+
+/* המספרים – נשארים "צ'יפים" קטנים וברורים */
+#lblBasicCount, #lblSynthTotal, #lblBaseTotal {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 800;
+    -fx-background-color: #eef4ff;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(0,0,0,0.10);
+    -fx-border-radius: 999;
+    -fx-padding: 2 10;
+    -fx-min-width: 30;
+    -fx-alignment: CENTER;
+}
+
+/* === Summary: make titles always readable over the photo === */
+
+/* הכיתובים "Summary:", "Basic:", "Synthetic:" */
+.summary_title,
+.summary_subtitle {
+    -fx-text-fill: white;  /* לבן ברור */
+    -fx-font-weight: 800;
+    /* צל טקסט עדין כדי להיות קריא על כל צבע רקע */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.4, 0, 1);
+}
+
+/* המספרים נשארים "צ'יפים" כרגיל (כבר קיימים אצלך),
+   מוסיף רק קו מתאר קל שיעזור אם התמונה בהירה במיוחד */
+#lblBasicCount, #lblSynthTotal, #lblBaseTotal {
+    -fx-border-color: rgba(0,0,0,0.18);
+}
+
+/* כותרת ההיסטוריה – אותו רעיון: לבן + צל, בלי קופסה */
+.history_title {
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.4, 0, 1);
+    -fx-border-color: rgba(255,255,255,0.85);
+    -fx-border-width: 0 0 2px 0;
+    -fx-border-insets: 4 0 0 0;
+}
+
+/* ===== Force clear Summary bar (specific by ID) ===== */
+
+#summaryBar {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 8 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0.25, 0, 2);
+}
+
+#summaryBar > .label.summary_title,
+#summaryBar > .label.summary_subtitle {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 700;
+    -fx-opacity: 1.0;
+}
+
+/* מספרים (Basic/Synthetic) – תגיות ברורות שלא נחתכות */
+#summaryBar #lblBasicCount,
+#summaryBar #lblSynthTotal {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 800;
+    -fx-background-color: #eef4ff;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(0,0,0,0.15);
+    -fx-border-radius: 999;
+    -fx-padding: 2 10;
+    -fx-min-width: 30;
+    -fx-alignment: CENTER;
+}
+
+/* === Summary – clean glass, subtle, aligned ========================= */
+
+/* המיכל עצמו – זכוכית רכה, עגול ועדין */
+#summaryBar {
+    -fx-background-color:
+        /* שכבת זיגוג עדינה מלמעלה למטה */
+            linear-gradient(from 0% 0% to 0% 100%,
+            rgba(255,255,255,0.70) 0%,
+            rgba(255,255,255,0.52) 60%,
+            rgba(255,255,255,0.46) 100%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(255,255,255,0.65);
+    -fx-border-width: 1;
+    /* הילה רכה במקום צל כבד */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 12, 0.35, 0, 3);
+    -fx-padding: 10 14;
+}
+
+/* טקסטים – אפור כהה עדין, טיפ־טיפה זוהר כדי להיות קריא על כל רקע */
+#summaryBar > .label.summary_title,
+#summaryBar > .label.summary_subtitle {
+    -fx-text-fill: rgba(20,27,45,0.92);
+    -fx-font-weight: 700;
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.65), 1, 0.7, 0, 0);
+    -fx-padding: 0 8 0 0;     /* מרווח קטן לפני הצ’יפים */
+}
+
+/* “צ’יפים” למספרים – גלולה אלגנטית, קונטור עדין, לא קופץ לעין */
+#summaryBar #lblBasicCount,
+#summaryBar #lblSynthTotal {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: 700;
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(12,41,92,0.12);
+    -fx-border-radius: 999;
+    -fx-padding: 2 12;
+    -fx-min-width: 32;
+    -fx-alignment: CENTER;
+    /* הילה לבנה קטנה מסביב כדי להיפרד מהתמונה */
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.95), 6, 0.7, 0, 0);
+}
+
+/* ריווח בין Basic ל-Synthetic שיהיה סימטרי ונעים */
+#summaryBar #lblBasicCount { -fx-translate-x: 2; }
+#summaryBar #lblSynthTotal { -fx-translate-x: 2; }
+
+/* קו דקיק, אלטרנטיבי, אם תרצי להחליף (לשימוש עתידי):
+#summaryBar { -fx-border-color: linear-gradient(to right, rgba(255,255,255,.7), rgba(255,255,255,.35)); }
+*/
+/* === 1) Summary bar – קטן ועדין יותר =============================== */
+#summaryBar {
+    /* פחות גובה ופחות “מסביב” */
+    -fx-padding: 6 10;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+
+    /* שקיפות עדינה יותר (פחות “כבד”) */
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%,
+    rgba(255,255,255,0.60) 0%,
+    rgba(255,255,255,0.48) 60%,
+    rgba(255,255,255,0.42) 100%);
+    -fx-border-color: rgba(255,255,255,0.55);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0.35, 0, 2);
+}
+
+/* כותרות בתוך ה-Summary – לבן עם צל, לא שחור */
+#summaryBar > .label.summary_title,
+#summaryBar > .label.summary_subtitle {
+    -fx-text-fill: rgba(255,255,255,0.98);
+    -fx-font-weight: 700;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.45, 0, 1);
+    -fx-padding: 0 6 0 0;
+}
+
+/* הצ'יפים (המספרים) – קצת יותר קטנים, נשארים ברורים */
+#summaryBar #lblBasicCount,
+#summaryBar #lblSynthTotal {
+    -fx-padding: 1 10;
+    -fx-min-width: 28;
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-border-color: rgba(12,41,92,0.12);
+}
+
+/* === 2) כותרת ההיסטוריה – לבן עם צל, בלי קופסה ===================== */
+/* מעלה ספציפיות (root -> history_title) כדי לדרוס חוקים קודמים */
+#root .history_title {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.98);
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.45, 0, 1);
+    -fx-border-color: transparent;     /* בלי קו לבן עבה */
+    -fx-padding: 0;
+}
+/* ===== History \ Statistics – tables + buttons ========================= */
+
+/* שתי הטבלאות (Runs + Variables) – כרטיסי glass נקיים */
+#historyRunsTable, #variablesStatusTable {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-padding: 6;
+    -fx-table-cell-border-color: rgba(0,0,0,0.08);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 12, 0.25, 0, 4);
+}
+#historyRunsTable .virtual-flow .clipped-container .sheet,
+#variablesStatusTable .virtual-flow .clipped-container .sheet {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+}
+
+/* כותרות הטבלה – קומפקטיות, מודגשות ונקיות */
+#historyRunsTable .column-header-background,
+#variablesStatusTable .column-header-background {
+    -fx-background-color: linear-gradient(#f8fbff, #edf2f8);
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-border-width: 0 0 1 0;
+}
+#historyRunsTable .column-header .label,
+#variablesStatusTable .column-header .label {
+    -fx-text-fill: #0b132b;
+    -fx-font-weight: bold;
+    -fx-font-size: 11.5px;
+    -fx-alignment: CENTER;
+    -fx-padding: 0 4 0 4;
+    -fx-text-overrun: clip;
+}
+
+/* תאים ושורה נבחרת */
+#historyRunsTable .cell, #variablesStatusTable .cell {
+    -fx-text-fill: #0b132b;
+    -fx-background-color: transparent;
+}
+#historyRunsTable .table-row-cell:selected .table-cell,
+#variablesStatusTable .table-row-cell:selected .table-cell {
+    -fx-background-color: #cfe7ff;
+}
+
+/* הכותרת "Chosen Run Variables status:" – קריאה מעל התמונה */
+#vboxVariablesStatus > .label {
+    -fx-text-fill: rgba(255,255,255,0.98);
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.45, 0, 1);
+}
+
+/* כפתורים: Hide Status + Re-run – Ocean buttons אלגנטיים */
+#vboxVariablesStatus #btnShowStatus,
+#vboxVariablesStatus #btnReRun {
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-background-color: linear-gradient(#3c7bcf, #2b6cb0);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.25, 0, 2);
+    -fx-padding: 6 12;
+}
+#vboxVariablesStatus #btnShowStatus:hover,
+#vboxVariablesStatus #btnReRun:hover {
+    -fx-background-color: linear-gradient(#4a86d6, #3c7bcf);
+}
+#vboxVariablesStatus #btnShowStatus:pressed,
+#vboxVariablesStatus #btnReRun:pressed {
+    -fx-background-color: linear-gradient(#255a96, #1e4b80);
+}
+
+/* סרגלי גלילה – עדינים */
+#variablesStatusTable .scroll-bar, #historyRunsTable .scroll-bar {
+    -fx-background-color: transparent;
+}
+#variablesStatusTable .thumb, #historyRunsTable .thumb {
+    -fx-background-color: rgb(255, 255, 255);
+    -fx-background-radius: 999;
+}
+
+/* ===== Debugger \ Execution — Ocean headings + buttons (Sunset-style) === */
+
+/* כותרות: Debugger \ Execution, Variables:, Execution Inputs:, ועוד */
+#execution_title,
+.split_title,
+.history_title {
+    -fx-text-fill: rgba(255,255,255,0.98);                  /* לבן קריא */
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgb(0, 187, 253), 6, 0.45, 0, 1);
+}
+
+/* כפתורי ה-Debugger (New run, Run, Stop, Resume, Step over, Step Back)
+   שומרים על גודל/צורה המקוריים — משנים רק צבע/זיגוג. */
+.button {
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-background-insets: 0, 1;
+    -fx-background-color:
+            linear-gradient(from 0% 0% to 0% 100%,
+            rgba(60,123,207,0.92) 0%,        /* כחול בהיר */
+            rgba(43,108,176,0.90) 100%),     /* כחול עמוק */
+            rgba(255,255,255,0.12);              /* glaze עדין */
+}
+.button:hover {
+    -fx-background-color:
+            linear-gradient(from 0% 0% to 0% 100%,
+            rgba(74,134,214,0.95) 0%,
+            rgba(60,123,207,0.93) 100%),
+            rgba(21, 17, 116, 0.87);
+}
+.button:pressed {
+    -fx-background-color:
+            linear-gradient(from 0% 0% to 0% 100%,
+            rgba(37,90,150,0.98) 0%,
+            rgba(30,75,128,0.98) 100%),
+            rgba(255,255,255,0.10);
+}
+
+/* אם יש כפתורי טופ־בר – נשארים כמו שכבר עיצבת למעלה.
+   (אין צורך לשכפל את כללי #topbar .button) */
+
+/* כותרת ההיסטוריה – בלי מסגרת לבנה קודמת, רק לבן+צל */
+#root .history_title {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgb(255, 255, 255);
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgb(0, 187, 253), 6, 0.45, 0, 1);
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ===== Unified Ocean Headings — white + cyan glow ======================= */
+/* מכסה: "Debugger \ Execution", "Variables:", "Execution Inputs:",
+   "Selected instruction history chain:", "History \ Statistics:" ועוד      */
+
+#execution_title,
+.split_title,
+.history_title,
+#historyTitle,
+#historySectionTitle,
+#execution_input,
+#vboxVariablesStatus > .label {          /* אם יש כותרת לאיזור הסטטוס */
+    -fx-text-fill: rgba(255,255,255,0.98);
+    -fx-font-weight: 900;
+    /* הילה טורקיז כפי שביקשת */
+    -fx-effect: dropshadow(gaussian, rgba(0,187,253,0.95), 8, 0.45, 0, 0);
+}
+
+/* גודל ברירת מחדל נעים לכל הכותרות */
+#execution_title,
+.split_title {
+    -fx-font-size: 16px;
+    -fx-letter-spacing: 0.2px;
+}
+
+/* הגדלה ייעודית להיסטוריה/סטטיסטיקה (יותר דומיננטי) */
+.history_title,
+#historyTitle,
+#historySectionTitle {
+    -fx-font-size: 18px;                 /* ↑ גדול יותר */
+    -fx-letter-spacing: 0.3px;
+}
+
+/* אם מופיע קו/מסגרת ישנה מסבבים קודמים — מבטלים */
+.history_title,
+#historyTitle,
+#historySectionTitle {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ===== Panels (Variables / Execution Inputs) — white + cyan shade ===== */
+.split_left,
+.split_right {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(0,0,0,0.08);
+    -fx-padding: 8;
+    /* שייד תכלת רך */
+    -fx-effect: dropshadow(gaussian, rgba(0,187,253,0.35), 16, 0.35, 0, 3);
+}
+
+/* ===== Headings inside those panels — white + cyan glow =============== */
+.split_title {
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(0,187,253,0.95), 8, 0.45, 0, 0);
+    -fx-padding: 0 0 4 0;
+}
